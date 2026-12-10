@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Từ Điển Tiếng Hàn - Đời Sống, Ôn Luyện &amp; Thi Thử</title>
+<title>Từ Điển Tiếng Hàn - Đời Sống · Thực Phẩm · Công Ty</title>
 <style>
   :root {
     --primary: #dc2626;
@@ -145,7 +145,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .topic-badge {
@@ -169,7 +169,7 @@
     padding: 7px 14px;
     border-radius: 20px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     color: #4b5563;
     transition: all 0.15s;
@@ -183,6 +183,32 @@
     background: #1f2937;
     color: white;
     border-color: #1f2937;
+  }
+
+  .sub-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .sub-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sub-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
   }
 
   .stats-bar {
@@ -249,6 +275,13 @@
     color: var(--primary);
   }
 
+  .badge-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
   .badge {
     font-size: 11px;
     font-weight: 600;
@@ -259,25 +292,30 @@
     white-space: nowrap;
   }
 
+  .sub-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #334155;
+    white-space: nowrap;
+  }
+
   .meaning {
     font-size: 16px;
     font-weight: 700;
     color: #1f2937;
   }
 
-  .example-box {
-    background: #f8fafc;
-    border-left: 3px solid #cbd5e1;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
+  .meta-line {
+    font-size: 12px;
     color: var(--text-sub);
-    line-height: 1.45;
-  }
-
-  .example-hangul {
-    color: #111827;
-    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px dashed #e5e7eb;
+    padding-top: 8px;
   }
 
   .load-more-wrap {
@@ -402,15 +440,9 @@
     color: #1f2937;
   }
 
-  .fc-example {
-    max-width: 560px;
-    font-size: 14px;
+  .fc-submeta {
+    font-size: 13px;
     color: var(--text-sub);
-    background: #fff;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 1px solid #e5e7eb;
-    margin-top: 6px;
   }
 
   .hidden-hint {
@@ -640,7 +672,7 @@
 
 <div class="container">
   <header>
-    <h1>🇰🇷 Từ Điển Tiếng Hàn</h1>
+    <h1 id="dictTitle">🇰🇷 Từ Điển Tiếng Hàn</h1>
     <p class="subtitle">Tra cứu từ vựng • Ôn luyện thẻ ghi nhớ • Thi thử tính điểm</p>
   </header>
 
@@ -653,23 +685,36 @@
   <!-- VIEW 1: TRA TỪ ĐIỂN -->
   <section id="view-dict" class="view-panel active">
     <div class="search-wrapper">
-      <input id="searchInput" class="search-input" type="text" placeholder="Nhập tiếng Hàn (vd: 먹다), phiên âm (vd: meokda) hoặc nghĩa (vd: an, xin chao)..." autocomplete="off">
+      <input id="searchInput" class="search-input" type="text" placeholder="Nhập tiếng Hàn (vd: 아침), phiên âm (vd: achim) hoặc nghĩa (vd: buoi sang, mua xuan)..." autocomplete="off">
       <button id="clearBtn" class="clear-btn" title="Xóa tìm kiếm">✕</button>
     </div>
 
     <div class="controls">
-      <div class="topic-badge">🗣️ Đời sống &amp; Hằng ngày</div>
+      <div class="topic-badge">📚 Đời sống · Thực phẩm · Công ty</div>
 
       <div class="category-filters">
         <button class="filter-btn active" data-cat="all">Tất cả</button>
-        <button class="filter-btn" data-cat="chat">Trò chuyện</button>
-        <button class="filter-btn" data-cat="eating">Ăn uống</button>
-        <button class="filter-btn" data-cat="daily">Sinh hoạt</button>
-        <button class="filter-btn" data-cat="shopping">Mua sắm</button>
-        <button class="filter-btn" data-cat="travel">Di chuyển</button>
-        <button class="filter-btn" data-cat="time_weather">Thời gian &amp; Thời tiết</button>
-        <button class="filter-btn" data-cat="health_social">Sức khỏe &amp; Xã hội</button>
+        <button class="filter-btn" data-cat="life">Đời sống</button>
+        <button class="filter-btn" data-cat="food">Thực phẩm</button>
+        <button class="filter-btn" data-cat="company">Công ty</button>
       </div>
+    </div>
+
+    <div class="sub-controls">
+      <div class="sub-group">
+        <label class="sub-label" for="subcategoryFilter">Nhóm chủ đề:</label>
+        <select id="subcategoryFilter" class="ctrl-select">
+          <option value="all">Tất cả nhóm chủ đề</option>
+        </select>
+
+        <label class="sub-label" for="typeFilter">Loại từ:</label>
+        <select id="typeFilter" class="ctrl-select">
+          <option value="all">Tất cả loại từ</option>
+          <option value="단어">단어 (Từ đơn)</option>
+          <option value="복합어/표현">복합어/표현 (Từ ghép / Biểu hiện)</option>
+        </select>
+      </div>
+      <div id="metaCounts" style="font-size: 13px; color: var(--text-sub);"></div>
     </div>
 
     <div class="stats-bar">
@@ -692,13 +737,9 @@
           <label class="setup-label" for="practiceCat">Chủ đề:</label>
           <select id="practiceCat" class="ctrl-select">
             <option value="all">Tất cả</option>
-            <option value="chat">Trò chuyện</option>
-            <option value="eating">Ăn uống</option>
-            <option value="daily">Sinh hoạt</option>
-            <option value="shopping">Mua sắm</option>
-            <option value="travel">Di chuyển</option>
-            <option value="time_weather">Thời gian &amp; Thời tiết</option>
-            <option value="health_social">Sức khỏe &amp; Xã hội</option>
+            <option value="life">Đời sống</option>
+            <option value="food">Thực phẩm</option>
+            <option value="company">Công ty</option>
           </select>
 
           <button id="shufflePracticeBtn" class="btn btn-outline">🔀 Xáo trộn</button>
@@ -736,13 +777,9 @@
           <label class="setup-label" for="examCat">Chủ đề:</label>
           <select id="examCat" class="ctrl-select">
             <option value="all">Tất cả chủ đề</option>
-            <option value="chat">Trò chuyện</option>
-            <option value="eating">Ăn uống</option>
-            <option value="daily">Sinh hoạt</option>
-            <option value="shopping">Mua sắm</option>
-            <option value="travel">Di chuyển</option>
-            <option value="time_weather">Thời gian &amp; Thời tiết</option>
-            <option value="health_social">Sức khỏe &amp; Xã hội</option>
+            <option value="life">Đời sống</option>
+            <option value="food">Thực phẩm</option>
+            <option value="company">Công ty</option>
           </select>
 
           <label class="setup-label" for="examCount">Số câu:</label>
@@ -774,13 +811,9 @@
 
 <script>
 const CATEGORY_LABELS = {
-  chat: "Trò chuyện",
-  eating: "Ăn uống",
-  daily: "Sinh hoạt",
-  shopping: "Mua sắm",
-  travel: "Di chuyển",
-  time_weather: "Thời gian & Thời tiết",
-  health_social: "Sức khỏe & Xã hội"
+  life: "Đời sống",
+  food: "Thực phẩm",
+  company: "Công ty"
 };
 
 const DATA_FILES = ["korean_dictionary_12000.json"];
@@ -788,6 +821,8 @@ const PAGE_SIZE = 60;
 
 let words = [];
 let currentCat = "all";
+let currentSubcat = "all";
+let currentType = "all";
 let visibleLimit = PAGE_SIZE;
 
 // Ôn luyện state
@@ -833,7 +868,7 @@ function shuffleArray(arr) {
 }
 
 function getWordKey(item) {
-  return `${item.hangul || ""}__${item.romanization || ""}__${item.meaning || ""}`;
+  return item.id || `${item.hangul || ""}__${item.romanization || ""}__${item.meaning || ""}`;
 }
 
 function getWordsByCategory(cat) {
@@ -841,153 +876,100 @@ function getWordsByCategory(cat) {
   return words.filter(w => w.category === cat);
 }
 
-function inferCategory(rawItem) {
-  const explicitCat = rawItem.category || rawItem.topic || rawItem.tag || "";
-  if (explicitCat && CATEGORY_LABELS[explicitCat]) {
-    return explicitCat;
-  }
-
-  const text = normalizeText([
-    rawItem.hangul || rawItem.word || rawItem.korean || rawItem.term || "",
-    rawItem.romanization || rawItem.pronunciation || rawItem.reading || "",
-    rawItem.meaning || rawItem.definition || rawItem.vietnamese || "",
-    rawItem.example || ""
-  ].join(" "));
-
-  if (/(an|uong|com|pho|bun|ca phe|tra|nuoc|mon|nha hang|quan an|ngon|doi|khat|thit|rau|trai cay|banh)/.test(text)) {
-    return "eating";
-  }
-  if (/(mua|ban|gia|tien|shop|cua hang|re|dat|giam gia|thanh toan|hoa don|tui|ao|quan|giay)/.test(text)) {
-    return "shopping";
-  }
-  if (/(di|xe|tau|may bay|duong|du lich|khach san|ga|ben|huong|re trai|re phai|ve|ho chieu)/.test(text)) {
-    return "travel";
-  }
-  if (/(ngay|thang|nam|gio|phut|hom nay|ngay mai|hom qua|thoi tiet|mua|nang|gio|lanh|nong|mua xuan|mua ha|mua thu|mua dong)/.test(text)) {
-    return "time_weather";
-  }
-  if (/(suc khoe|benh|dau|thuoc|bac si|benh vien|xa hoi|gia dinh|ban be|cong viec|truong hoc|lop|giup|cam on|xin loi)/.test(text)) {
-    return "health_social";
-  }
-  if (/(nha|phong|ngu|thuc|rua|don|giat|bep|giuong|cua|den|dien thoai|tivi)/.test(text)) {
-    return "daily";
-  }
-  return "chat";
-}
-
-function normalizeEntry(rawItem) {
-  if (!rawItem || typeof rawItem !== "object") return null;
-
-  const hangul = String(
-    rawItem.hangul ??
-    rawItem.word ??
-    rawItem.korean ??
-    rawItem.term ??
-    rawItem.hanzi ??
-    ""
-  ).trim();
-
-  const romanization = String(
-    rawItem.romanization ??
-    rawItem.pronunciation ??
-    rawItem.reading ??
-    rawItem.pinyin ??
-    ""
-  ).trim();
-
-  let meaning = "";
-  if (Array.isArray(rawItem.meanings)) {
-    meaning = rawItem.meanings.join("; ");
-  } else if (Array.isArray(rawItem.definitions)) {
-    meaning = rawItem.definitions.join("; ");
-  } else {
-    meaning = String(
-      rawItem.meaning ??
-      rawItem.definition ??
-      rawItem.vietnamese ??
-      rawItem.vi ??
-      rawItem.gloss ??
-      ""
-    ).trim();
-  }
-
-  const example = String(
-    rawItem.example ??
-    rawItem.example_ko ??
-    rawItem.exampleKo ??
-    rawItem.sentence ??
-    ""
-  ).trim();
-
-  const exampleRomanization = String(
-    rawItem.exampleRomanization ??
-    rawItem.example_romanization ??
-    rawItem.examplePinyin ??
-    ""
-  ).trim();
-
-  const exampleMeaning = String(
-    rawItem.exampleMeaning ??
-    rawItem.example_meaning ??
-    rawItem.exampleVi ??
-    rawItem.example_vi ??
-    ""
-  ).trim();
-
-  if (!hangul && !meaning) return null;
-
-  const normalized = {
-    hangul,
-    romanization,
-    meaning,
-    example,
-    exampleRomanization,
-    exampleMeaning,
-    category: ""
-  };
-  normalized.category = inferCategory(rawItem);
-  return normalized;
-}
-
 function extractEntriesFromJson(data) {
-  let rawList = [];
-  if (Array.isArray(data)) {
-    rawList = data;
-  } else if (data && typeof data === "object") {
-    if (Array.isArray(data.words)) rawList = data.words;
-    else if (Array.isArray(data.entries)) rawList = data.entries;
-    else if (Array.isArray(data.items)) rawList = data.items;
-    else if (Array.isArray(data.data)) rawList = data.data;
-    else {
-      rawList = Object.entries(data).map(([k, v]) => {
-        if (v && typeof v === "object") {
-          return { hangul: v.hangul || v.word || k, ...v };
-        }
-        return { hangul: k, meaning: String(v ?? "") };
-      });
+  const results = [];
+
+  if (data && typeof data === "object" && !Array.isArray(data)) {
+    if (data.meta && data.meta.title) {
+      document.title = data.meta.title;
+      document.getElementById("dictTitle").textContent = "🇰🇷 " + data.meta.title.replace(/^Từ Điển Tiếng Hàn\s*/i, "");
+    }
+    if (data.meta && data.meta.counts) {
+      const c = data.meta.counts;
+      document.getElementById("metaCounts").textContent =
+        `Đời sống: ${c.life ?? "?"} • Thực phẩm: ${c.food ?? "?"} • Công ty: ${c.company ?? "?"} • Tổng: ${c.total ?? "?"}`;
+    }
+
+    ["life", "food", "company"].forEach(sectionKey => {
+      if (Array.isArray(data[sectionKey])) {
+        data[sectionKey].forEach(item => {
+          if (!item || typeof item !== "object") return;
+          const hangul = String(item.korean ?? item.hangul ?? item.word ?? "").trim();
+          const romanization = String(item.romanization ?? item.pronunciation ?? "").trim();
+          const meaning = String(item.vietnamese ?? item.meaning ?? item.definition ?? "").trim();
+          const category = item.category_ko || sectionKey;
+          const categoryLabel = item.category || CATEGORY_LABELS[category] || sectionKey;
+          const subcategory = String(item.subcategory ?? "").trim();
+          const wordType = String(item.type ?? "").trim();
+          const id = String(item.id ?? "").trim();
+
+          if (!hangul && !meaning) return;
+
+          results.push({
+            id,
+            hangul,
+            romanization,
+            meaning,
+            category,
+            categoryLabel,
+            subcategory,
+            type: wordType
+          });
+        });
+      }
+    });
+
+    if (results.length > 0) {
+      return results;
     }
   }
-  return rawList.map(normalizeEntry).filter(Boolean);
+
+  const rawList = Array.isArray(data) ? data : [];
+  return rawList
+    .filter(item => item && typeof item === "object")
+    .map(item => ({
+      id: String(item.id ?? "").trim(),
+      hangul: String(item.korean ?? item.hangul ?? item.word ?? "").trim(),
+      romanization: String(item.romanization ?? item.pronunciation ?? "").trim(),
+      meaning: String(item.vietnamese ?? item.meaning ?? item.definition ?? "").trim(),
+      category: String(item.category_ko ?? item.category ?? "life").trim(),
+      categoryLabel: String(item.category ?? "Đời sống").trim(),
+      subcategory: String(item.subcategory ?? "").trim(),
+      type: String(item.type ?? "").trim()
+    }))
+    .filter(w => w.hangul || w.meaning);
+}
+
+function populateSubcategoryOptions() {
+  const select = document.getElementById("subcategoryFilter");
+  const baseList = currentCat === "all" ? words : words.filter(w => w.category === currentCat);
+  const subcats = Array.from(new Set(baseList.map(w => w.subcategory).filter(Boolean)));
+
+  const prevValue = select.value;
+  select.innerHTML = '<option value="all">Tất cả nhóm chủ đề</option>';
+  subcats.forEach(sub => {
+    const opt = document.createElement("option");
+    opt.value = sub;
+    opt.textContent = sub;
+    select.appendChild(opt);
+  });
+
+  if (subcats.includes(prevValue)) {
+    select.value = prevValue;
+    currentSubcat = prevValue;
+  } else {
+    select.value = "all";
+    currentSubcat = "all";
+  }
 }
 
 /* --- LÀM SẠCH NGHĨA TIẾNG VIỆT TRONG BÀI THI --- */
 function cleanExamMeaning(rawMeaning) {
   let text = String(rawMeaning || "").trim();
   if (!text) return "";
-
-  text = text.replace(/\s*\([^)]*từ vựng[^)]*\)\s*/gi, " ").trim();
-
-  if (text.includes("—")) {
-    const parts = text.split("—").map(p => p.trim()).filter(Boolean);
-    if (parts.length >= 2) {
-      text = parts[1];
-    }
+  if (text.length > 58) {
+    text = text.slice(0, 55).trim() + "...";
   }
-
-  if (text.length > 56) {
-    text = text.slice(0, 53).trim() + "...";
-  }
-
   return text;
 }
 
@@ -1019,15 +1001,18 @@ function getFilteredWords() {
   const keyword = normalizeText(document.getElementById("searchInput").value);
   return words.filter(item => {
     if (currentCat !== "all" && item.category !== currentCat) return false;
+    if (currentSubcat !== "all" && item.subcategory !== currentSubcat) return false;
+    if (currentType !== "all" && item.type !== currentType) return false;
     if (!keyword) return true;
 
     const hay = normalizeText([
+      item.id,
       item.hangul,
       item.romanization,
       item.meaning,
-      item.example,
-      item.exampleRomanization,
-      item.exampleMeaning
+      item.subcategory,
+      item.categoryLabel,
+      item.type
     ].join(" "));
 
     return hay.includes(keyword);
@@ -1044,8 +1029,13 @@ function renderDict(resetLimit = false) {
   document.getElementById("clearBtn").style.display = rawKeyword.length > 0 ? "flex" : "none";
 
   const filtered = getFilteredWords();
-  const isSearchingOrFiltering = keyword.length > 0 || currentCat !== "all";
-  const itemsToShow = isSearchingOrFiltering ? filtered : filtered.slice(0, visibleLimit);
+  const isFiltering =
+    keyword.length > 0 ||
+    currentCat !== "all" ||
+    currentSubcat !== "all" ||
+    currentType !== "all";
+
+  const itemsToShow = isFiltering ? filtered : filtered.slice(0, visibleLimit);
 
   document.getElementById("stats").innerHTML =
     `Tổng số từ: <b>${words.length}</b> &nbsp;|&nbsp; Đang hiển thị: <b>${itemsToShow.length}</b> / <b>${filtered.length}</b>`;
@@ -1054,7 +1044,7 @@ function renderDict(resetLimit = false) {
   resultsEl.innerHTML = "";
 
   const loadMoreWrap = document.getElementById("loadMoreWrap");
-  if (!isSearchingOrFiltering && itemsToShow.length < filtered.length) {
+  if (!isFiltering && itemsToShow.length < filtered.length) {
     loadMoreWrap.style.display = "block";
     document.getElementById("loadMoreBtn").textContent =
       `Xem thêm (${filtered.length - itemsToShow.length} từ còn lại)`;
@@ -1072,7 +1062,7 @@ function renderDict(resetLimit = false) {
   itemsToShow.forEach(item => {
     const card = document.createElement("div");
     card.className = "card";
-    card.title = "Bấm để sao chép tiếng Hàn + phiên âm";
+    card.title = "Bấm để sao chép tiếng Hàn + phiên âm + nghĩa";
 
     card.addEventListener("click", () => {
       const copyText = item.romanization
@@ -1098,36 +1088,32 @@ function renderDict(resetLimit = false) {
 
     wordGroup.append(hangulEl, romEl);
 
+    const badgeGroup = document.createElement("div");
+    badgeGroup.className = "badge-group";
+
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = CATEGORY_LABELS[item.category] || "Đời sống";
+    badge.textContent = item.categoryLabel || CATEGORY_LABELS[item.category] || "Đời sống";
+    badgeGroup.appendChild(badge);
 
-    header.append(wordGroup, badge);
+    if (item.subcategory) {
+      const subBadge = document.createElement("span");
+      subBadge.className = "sub-badge";
+      subBadge.textContent = item.subcategory;
+      badgeGroup.appendChild(subBadge);
+    }
+
+    header.append(wordGroup, badgeGroup);
 
     const meaningEl = document.createElement("div");
     meaningEl.className = "meaning";
     meaningEl.textContent = item.meaning || "";
 
-    card.append(header, meaningEl);
+    const metaEl = document.createElement("div");
+    metaEl.className = "meta-line";
+    metaEl.innerHTML = `<span>${item.type || "단어"}</span><span>${item.id || ""}</span>`;
 
-    if (item.example) {
-      const exBox = document.createElement("div");
-      exBox.className = "example-box";
-
-      const exHangul = document.createElement("div");
-      exHangul.className = "example-hangul";
-      exHangul.textContent = item.example;
-
-      const exRom = document.createElement("div");
-      exRom.textContent = item.exampleRomanization || "";
-
-      const exMeaning = document.createElement("div");
-      exMeaning.textContent = item.exampleMeaning || "";
-
-      exBox.append(exHangul, exRom, exMeaning);
-      card.appendChild(exBox);
-    }
-
+    card.append(header, meaningEl, metaEl);
     frag.appendChild(card);
   });
 
@@ -1158,25 +1144,18 @@ function renderPracticeCard() {
   }
 
   const item = practicePool[practiceIndex % practicePool.length];
-  const catName = CATEGORY_LABELS[item.category] || "Đời sống";
+  const catName = item.categoryLabel || CATEGORY_LABELS[item.category] || "Đời sống";
+  const subInfo = [item.subcategory, item.type].filter(Boolean).join(" • ");
 
   box.innerHTML = `
     <span class="fc-cat">${catName} • Thẻ ${(practiceIndex % practicePool.length) + 1}/${practicePool.length}</span>
     <div class="fc-hangul">${item.hangul || ""}</div>
+    ${subInfo ? `<div class="fc-submeta">${subInfo}</div>` : ""}
     ${
       revealAnswer
         ? `
           <div class="fc-romanization">${item.romanization || ""}</div>
           <div class="fc-meaning">${item.meaning || ""}</div>
-          ${
-            item.example
-              ? `<div class="fc-example">
-                  <div><strong>${item.example}</strong></div>
-                  <div>${item.exampleRomanization || ""}</div>
-                  <div>${item.exampleMeaning || ""}</div>
-                </div>`
-              : ""
-          }
         `
         : `<div class="hidden-hint">Bấm "Hiện Phiên âm & Nghĩa" để tự kiểm tra trước khi chuyển thẻ</div>`
     }
@@ -1270,12 +1249,13 @@ function renderExamQuestion() {
   const q = examQuestions[examIndex];
   currentQuestionAnswered = false;
 
-  const catTag = CATEGORY_LABELS[q.target.category] || "Đời sống";
+  const catTag = q.target.categoryLabel || CATEGORY_LABELS[q.target.category] || "Đời sống";
+  const subTag = q.target.subcategory ? ` • ${q.target.subcategory}` : "";
   const isHangulPrompt = q.askType === "hangul_to_meaning";
   const promptMain = isHangulPrompt ? q.target.hangul : q.cleanMeaning;
   const promptSub = isHangulPrompt
-    ? `${q.target.romanization ? `Phiên âm: ${q.target.romanization} • ` : ""}Chủ đề: ${catTag} — Chọn nghĩa đúng`
-    : `Chủ đề: ${catTag} — Chọn từ tiếng Hàn tương ứng`;
+    ? `${q.target.romanization ? `Phiên âm: ${q.target.romanization} • ` : ""}Chủ đề: ${catTag}${subTag} — Chọn nghĩa đúng`
+    : `Chủ đề: ${catTag}${subTag} — Chọn từ tiếng Hàn tương ứng`;
 
   area.innerHTML = `
     <div class="exam-progress">Câu ${examIndex + 1} / ${examQuestions.length} • Đúng: ${examCorrectCount}/${examQuestions.length}</div>
@@ -1397,6 +1377,7 @@ async function init() {
 
     words = responses.flatMap(extractEntriesFromJson);
     document.getElementById("sourceInfo").textContent = `Nguồn: ${DATA_FILES.join(", ")}`;
+    populateSubcategoryOptions();
     renderDict(true);
     setupPractice(false);
   } catch (err) {
@@ -1421,8 +1402,19 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentCat = btn.dataset.cat;
+    populateSubcategoryOptions();
     renderDict(true);
   });
+});
+
+document.getElementById("subcategoryFilter").addEventListener("change", e => {
+  currentSubcat = e.target.value;
+  renderDict(true);
+});
+
+document.getElementById("typeFilter").addEventListener("change", e => {
+  currentType = e.target.value;
+  renderDict(true);
 });
 
 document.getElementById("loadMoreBtn").addEventListener("click", () => {
